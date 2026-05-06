@@ -1,0 +1,87 @@
+/* ===== RESET & GLOBAL ===== */
+:root {
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --transition: 0.3s ease;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); line-height: 1.6; color: #333; background: #fff; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== THEME: ZEROONE.GECKO (Dark Premium) ===== */
+body.gecko {
+  --bg: #0D0D0D;
+  --bg-card: #1F1F1F;
+  --text: #f0f0f0;
+  --accent: #39FF14;
+  --font-heading: 'Orbitron', sans-serif;
+}
+body.gecko { background: var(--bg); color: var(--text); }
+body.gecko .btn-primary { background: var(--accent); color: #000; }
+body.gecko .btn-primary:hover { box-shadow: 0 0 15px var(--accent); }
+
+/* ===== THEME: RUMAH TIKUS NUSANTARA (Earthy) ===== */
+body.rodent {
+  --bg: #F5E6D3;
+  --bg-card: #ffffff;
+  --text: #3a2e24;
+  --accent: #6A8F5B;
+  --secondary: #6B4F3A;
+  --font-heading: 'Poppins', sans-serif;
+}
+body.rodent { background: var(--bg); color: var(--text); }
+body.rodent .btn-primary { background: var(--secondary); color: #fff; }
+
+/* ===== HEADER & NAV ===== */
+header { padding: 15px 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: sticky; top:0; z-index: 100; border-bottom: 1px solid #eee; }
+body.gecko header, body.rodent header { background: var(--bg); border-color: #333; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; }
+.menu { display: flex; gap: 20px; }
+.menu a { font-weight: 500; transition: var(--transition); }
+.menu a:hover { color: var(--accent); }
+.hamburger { display: none; font-size: 1.5rem; cursor: pointer; }
+
+/* ===== HERO ===== */
+.hero { text-align: center; padding: 80px 20px; background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('https://source.unsplash.com/1600x900/?exotic,pet') center/cover; color: #fff; }
+.hero h1 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 15px; }
+.hero p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
+.btn-primary { display: inline-block; padding: 12px 28px; background: var(--accent); color: #000; font-weight: 600; border-radius: var(--radius); transition: var(--transition); }
+
+/* ===== GRID & CARDS ===== */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 40px 0; }
+.card { background: var(--bg-card); padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); transition: var(--transition); border: 1px solid #333; }
+.card:hover { transform: translateY(-5px); }
+.card h3 { margin-bottom: 10px; color: var(--accent); }
+.card img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius); margin-bottom: 15px; }
+
+/* ===== SECTIONS ===== */
+section { padding: 60px 0; }
+section h2 { font-family: var(--font-heading); text-align: center; margin-bottom: 30px; font-size: 2rem; }
+.text-center { text-align: center; }
+.highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; margin-top: 20px; }
+.highlight-item i { font-size: 2rem; color: var(--accent); margin-bottom: 10px; display: block; }
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float {
+  position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff;
+  padding: 12px 18px; border-radius: 30px; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  z-index: 999; display: flex; align-items: center; gap: 8px; transition: var(--transition);
+}
+.wa-float:hover { transform: scale(1.05); }
+
+/* ===== FOOTER ===== */
+footer { background: #111; color: #aaa; text-align: center; padding: 30px 20px; margin-top: 40px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .menu { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); padding: 20px; box-shadow: var(--shadow); }
+  .menu.active { display: flex; }
+  .hamburger { display: block; }
+  .hero h1 { font-size: 1.8rem; }
+}
